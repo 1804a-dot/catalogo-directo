@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de la empresa · Catálogo Directo</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/catalogo.css">
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+  @media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: .8em 1em; }
+  .kpi .v { font-size: 1.65rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .kpi .e { font-size: .85rem; color: var(--tinta-3); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  @media (max-width: 980px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .bloque { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: 1em; margin-bottom: 1rem; }
+  .bloque h2 { font-size: 1.05rem; display: flex; align-items: center; gap: .5em; }
+  .tabla-env { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; padding: .45em .5em; border-bottom: 1px solid #efe8ec; white-space: nowrap; }
+  th { font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; color: var(--tinta-3); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.acciones .fila-btns { gap: .35em; flex-wrap: nowrap; justify-content: flex-end; }
+  .alerta { border: 1px solid #e7b8ad; background: var(--rojo-claro); border-radius: 12px; padding: .7em .8em; margin-bottom: .6em; font-size: .92rem; }
+  .login { max-width: 380px; margin: 3rem auto; }
+  dialog { border: none; border-radius: var(--radio); padding: 1.2em; max-width: 440px; width: calc(100% - 2rem); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  dialog::backdrop { background: rgba(20, 10, 25, .55); }
+  .alta { display: grid; grid-template-columns: minmax(0, 22em) 7em auto; gap: .5em; align-items: end; justify-content: start; }
+  @media (max-width: 560px) { .alta { grid-template-columns: minmax(0, 1fr); } }
+  .alta input { min-height: 44px; font-size: 1rem; }
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="/"><span id="logo"></span> Catálogo Directo</a>
+  <span style="color:#d9c9df" id="empresa"></span>
+  <div class="der"><span id="wh"></span><button class="btn btn-claro btn-chico oculto" id="salir" type="button">Salir</button></div>
+</header>
+<main class="contenedor" id="app"><p class="muted">Cargando…</p></main>
+<script src="/comun.js"></script>
+<script src="/empresa.js"></script>
+</body>
+</html>

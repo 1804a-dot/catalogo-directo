@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es-MX"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Fondo","default":"#2b1a33"},
+    {"id":"color-ink","type":"color","label":"Texto","default":"#2b1a33"},
+    {"id":"color-accent","type":"color","label":"Acento","default":"#f6b8d1"},
+    {"id":"font-display","type":"string","label":"Fuente","default":"Open Sans"}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #2b1a33;
+        --color-ink: #2b1a33;
+        --color-accent: #f6b8d1;
+        --font-display: "Open Sans";
+        --claro: #f7f3f5;
+        --gris: #66586c;
+        --gris-2: #4a3a52;
+        --gris-osc: #d9cbe0;
+        --verde: #12784a;
+        --mono: "JetBrains Mono";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--color-ground); }
+      body { font-family: var(--font-display), sans-serif; color: #fff; }
+      .escena { position: absolute; inset: 0; overflow: hidden; }
+      .oscura { background: var(--color-ground); color: #fff; }
+      .clara { background: var(--claro); color: var(--color-ink); }
+      .palabras span { display: inline-block; white-space: pre; }
+      .eti { font-size: 30px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); }
+      .h1 { font-size: 84px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; }
+      .h2 { font-size: 58px; font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; }
+      .p { font-size: 34px; line-height: 1.38; }
+      .acento { color: var(--color-accent); }
+      .paso { display: flex; align-items: center; gap: 24px; }
+      .num { width: 76px; height: 76px; border-radius: 50%; background: var(--color-accent); color: var(--color-ink); font-size: 44px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
+      .tel { position: absolute; width: 430px; height: 898px; background: #1d1222; border-radius: 46px; padding: 14px; box-shadow: 0 30px 80px rgba(43, 26, 51, .30); }
+      .tel .pant { position: relative; width: 402px; height: 870px; border-radius: 32px; overflow: hidden; background: #fff; }
+      .tel .pant img { position: absolute; left: 0; top: 0; width: 402px; }
+      .rotulo { position: absolute; font-size: 24px; font-weight: 700; color: var(--gris); text-align: center; width: 430px; }
+      .chip { display: inline-flex; align-items: center; gap: 14px; font-family: var(--mono), monospace; font-size: 26px; font-weight: 700; padding: 10px 20px; border-radius: 12px; background: #efe3f3; color: #6a2a7c; }
+      .chip.osc { background: #3d2847; color: #f3dcea; }
+      .saldo { background: linear-gradient(135deg, #7a2e8e, #b03a72); color: #fff; border-radius: 22px; padding: 28px 32px; box-shadow: 0 24px 60px rgba(43, 26, 51, .28); }
+      .saldo .t { font-size: 26px; opacity: .95; }
+      .saldo .g { font-size: 76px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+      .saldo .l { display: flex; justify-content: space-between; font-size: 24px; margin-top: 8px; }
+      .noti { margin-top: 20px; border: 1px solid #a8d8bd; background: #e3f3ea; color: #0b4a2d; border-radius: 16px; padding: 18px 22px; font-size: 26px; line-height: 1.4; }
+      .ticket { background: #fff; border-radius: 18px; padding: 26px 30px; box-shadow: 0 16px 40px rgba(43, 26, 51, .12); color: var(--color-ink); }
+      .ticket .f { display: flex; justify-content: space-between; gap: 20px; font-size: 28px; padding: 10px 0; }
+      .ticket .tot { border-top: 3px solid var(--color-ink); margin-top: 8px; padding-top: 16px; font-weight: 800; font-size: 34px; }
+      .gana { margin-top: 14px; font-size: 28px; font-weight: 800; color: var(--verde); }
+      .nota { background: #fff; border-radius: 16px; padding: 24px 28px; font-size: 29px; line-height: 1.38; color: var(--color-ink); box-shadow: 0 10px 30px rgba(43, 26, 51, .10); border-left: 8px solid #b03a72; }
+      .chica { font-size: 22px; line-height: 1.5; color: #b7a6bf; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="90" data-width="1920" data-height="1080">
+
+      <!-- ============ 1 · El problema (0-7) ============ -->
+      <section id="s1" class="escena oscura clip" data-start="0" data-duration="7" data-track-index="1">
+        <div id="s1-bloque" data-hold style="position:absolute; left:160px; top:240px; width:1560px;">
+          <div id="s1-eti" class="eti">El problema</div>
+          <h1 id="s1-h" class="h1 palabras" style="margin-top:28px;">La vendedora junta el efectivo de muchas clientas, va a depositarlo y espera su comisión.</h1>
+          <p id="s1-p" class="p" style="margin-top:44px; color:var(--gris-osc); font-size:40px;">Es riesgoso, lento y lleno de errores.</p>
+        </div>
+      </section>
+
+      <!-- ============ 2 · Catalogo Directo (7-14) ============ -->
+      <section id="s2" class="escena oscura clip" data-start="7" data-duration="7" data-track-index="1">
+        <div style="position:absolute; left:160px; top:230px; width:900px;">
+          <div id="s2-logo" style="display:flex; align-items:center; gap:22px;">
+            <svg viewBox="0 0 32 32" width="72" height="72" aria-hidden="true"><path d="M7 10h18l-1.6 17.2a2 2 0 0 1-2 1.8H10.6a2 2 0 0 1-2-1.8z" fill="#f6b8d1"/><path d="M11.5 13V9a4.5 4.5 0 0 1 9 0v4" fill="none" stroke="#f6b8d1" stroke-width="2.2" stroke-linecap="round"/><path d="M12 19.5l2.6 2.6 5.4-5.6" fill="none" stroke="#2b1a33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span style="font-size:48px; font-weight:800;">Catálogo Directo</span>
+          </div>
+          <h1 id="s2-h" class="h1 palabras" style="margin-top:40px; font-size:96px;">Venta por catálogo <span class="acento">sin</span> <span class="acento">efectivo.</span></h1>
+          <p id="s2-p" class="p" style="margin-top:36px; color:var(--gris-osc);">La clienta paga con CoDi®. El dinero llega a la empresa.</p>
+        </div>
+        <div id="s2-card" style="position:absolute; left:1150px; top:270px; width:620px; background:#fff; border-radius:26px; padding:28px; box-shadow:0 30px 80px rgba(0,0,0,.35);">
+          <div class="saldo">
+            <div class="t">Comisión por cobrar</div>
+            <div class="g" id="s2-m">$0.00</div>
+            <div class="l"><span>Hoy cobraste $3,412</span><span>ganaste $853</span></div>
+          </div>
+          <div id="s2-noti" class="noti">¡María pagó $459! Ganaste $114.75 · clave de rastreo confirmada por el banco.</div>
+        </div>
+        <div id="s2-flood" style="position:absolute; inset:0; background:var(--claro);"></div>
+      </section>
+
+      <!-- ============ 3 · Arma el pedido (14-24) ============ -->
+      <section id="s3" class="escena clara clip" data-start="14" data-duration="10" data-track-index="1">
+        <div id="s3-txt" style="position:absolute; left:120px; top:260px; width:700px;">
+          <div class="paso"><span class="num">1</span><h2 class="h2">Arma el pedido</h2></div>
+          <p class="p" style="margin-top:34px; color:var(--gris-2);">La vendedora elige productos de la campaña en su celular y ve cuánto va a ganar.</p>
+        </div>
+        <div id="s3-tel" class="tel" style="left:880px; top:91px;">
+          <div class="pant">
+            <img id="s3-a" src="assets/img/ven-pedido.png" alt="Productos de la campaña" />
+            <img id="s3-b" src="assets/img/ven-pedido-abajo.png" alt="Datos de la clienta" />
+          </div>
+        </div>
+        <div id="s3-ticket" class="ticket" style="position:absolute; left:1380px; top:330px; width:440px;">
+          <div class="f"><span>1 × Crema de noche</span><b>$289</b></div>
+          <div class="f"><span>2 × Perfume Lirio</span><b>$918</b></div>
+          <div class="f tot"><span>Total</span><span>$1,207</span></div>
+          <div class="gana">Tú ganas $301.75 (25%)</div>
+        </div>
+      </section>
+
+      <!-- ============ 4 · Manda el cobro (24-38) ============ -->
+      <section id="s4" class="escena clara clip" data-start="24" data-duration="14" data-track-index="1">
+        <div style="position:absolute; left:100px; top:120px; width:600px;">
+          <div class="paso" id="s4-h"><span class="num">2</span><h2 class="h2" style="font-size:54px;">Manda el cobro</h2></div>
+          <p id="s4-p" class="p" style="margin-top:28px; color:var(--gris-2); font-size:32px;">Solicitud CoDi® al celular de la clienta con la API de pey.</p>
+          <div id="s4-code" style="margin-top:34px; background:#1d1222; border-radius:18px; padding:24px 26px; font-family:var(--mono),monospace; font-size:21px; line-height:1.6; color:#eadcf0;">
+            <div style="margin-bottom:12px;"><span class="chip" style="font-size:24px;">POST /codi/pn</span></div>
+            <div class="ln">{</div>
+            <div class="ln">&nbsp;&nbsp;"amount": <span style="color:#f6b8d1">1207</span>,</div>
+            <div class="ln">&nbsp;&nbsp;"phoneNumber": <span style="color:#9fe8bf">"••••••0003"</span>,</div>
+            <div class="ln">&nbsp;&nbsp;"concept": <span style="color:#9fe8bf">"Catalogo Primavera pedido …"</span>,</div>
+            <div class="ln">&nbsp;&nbsp;"expiration": <span style="color:#f6b8d1">360</span>,</div>
+            <div class="ln">&nbsp;&nbsp;"metadata": { "pedido": <span style="color:#9fe8bf">"…"</span>,</div>
+            <div class="ln">&nbsp;&nbsp;&nbsp;&nbsp;"vendedora": <span style="color:#9fe8bf">"V1027"</span>, … }</div>
+            <div class="ln">}</div>
+          </div>
+          <p id="s4-vence" style="margin-top:26px; font-size:27px; line-height:1.45; color:var(--gris);">Si no la autoriza, vence en 6 minutos y no se le cobra nada.</p>
+        </div>
+        <div id="s4-rv" class="rotulo" style="left:760px; top:52px;">Celular de la vendedora</div>
+        <div id="s4-tv" class="tel" style="left:760px; top:100px;">
+          <div class="pant"><img src="assets/img/ven-creado.png" alt="La vendedora ve que la clienta tiene la solicitud" /></div>
+        </div>
+        <div id="s4-rc" class="rotulo" style="left:1300px; top:52px;">Celular de la clienta</div>
+        <div id="s4-tc" class="tel" data-hold style="left:1300px; top:100px;">
+          <div class="pant"><img src="assets/img/cli-push.png" alt="La clienta abre la app de su banco" /></div>
+        </div>
+      </section>
+
+      <!-- ============ 5 · Paga la clienta (38-52) ============ -->
+      <section id="s5" class="escena oscura clip" data-start="38" data-duration="14" data-track-index="1">
+        <div style="position:absolute; left:100px; top:110px; width:600px;">
+          <div class="paso" id="s5-h"><span class="num">3</span><h2 class="h2" style="font-size:54px; color:#fff;">Paga la clienta</h2></div>
+          <p id="s5-p" class="p" style="margin-top:28px; color:var(--gris-osc); font-size:31px;">Autoriza en su banco. El dinero llega completo a la cuenta de la empresa.</p>
+          <div id="s5-saldo" class="saldo" style="margin-top:36px;">
+            <div class="t">Comisión de Ana Torres</div>
+            <div class="g" id="s5-m">$0.00</div>
+            <div class="l"><span>Pedido de Ana Pérez</span><span>25%</span></div>
+          </div>
+          <p id="s5-una" style="margin-top:30px; font-size:34px; font-weight:800; color:var(--color-accent); line-height:1.25;">La comisión aparece en el mismo instante.</p>
+          <p id="s5-cas" style="margin-top:16px; font-size:25px; line-height:1.5; color:#b7a6bf;">Una sola vez, aunque lleguen el webhook y la consulta al mismo tiempo.</p>
+        </div>
+        <div id="s5-rc" class="rotulo" style="left:760px; top:52px; color:#cdbcd6;">Celular de la clienta</div>
+        <div id="s5-tc" class="tel" style="left:760px; top:100px;">
+          <div class="pant">
+            <img id="s5-ca" src="assets/img/cli-push.png" alt="La clienta abre la app de su banco" />
+            <img id="s5-cb" src="assets/img/cli-pagado.png" alt="Pedido pagado" />
+          </div>
+        </div>
+        <div id="s5-rv" class="rotulo" style="left:1300px; top:52px; color:#cdbcd6;">Celular de la vendedora</div>
+        <div id="s5-tv" class="tel" style="left:1300px; top:100px;">
+          <div class="pant">
+            <img id="s5-va" src="assets/img/ven-inicio.png" alt="Comisión de la vendedora en cero" />
+            <img id="s5-vb" src="assets/img/ven-comision.png" alt="Comisión de la vendedora acreditada" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 6 · Enlace y QR (52-62) ============ -->
+      <section id="s6" class="escena clara clip" data-start="52" data-duration="10" data-track-index="1">
+        <div style="position:absolute; left:100px; top:250px; width:600px;">
+          <h2 id="s6-h" class="h2" style="font-size:54px;">¿La clienta no está contigo?</h2>
+          <p id="s6-p" class="p" style="margin-top:30px; color:var(--gris-2); font-size:32px;">Le mandas un enlace por WhatsApp: paga con una solicitud a su celular o con un QR CoDi® por el monto exacto.</p>
+          <div id="s6-chip" style="margin-top:34px;"><span class="chip">POST /codi/qr · generateImage</span></div>
+        </div>
+        <div id="s6-tv" class="tel" style="left:760px; top:91px;">
+          <div class="pant"><img src="assets/img/ven-enlace.png" alt="Pedido guardado con enlace" /></div>
+        </div>
+        <div id="s6-tc" class="tel" data-hold style="left:1300px; top:91px;">
+          <div class="pant">
+            <img src="assets/img/cli-qr.png" alt="QR CoDi por el monto exacto" />
+            <div id="s6-aro" style="position:absolute; left:50px; top:402px; width:302px; height:282px; border:5px solid #b03a72; border-radius:22px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 7 · Panel de la empresa (62-76) ============ -->
+      <section id="s7" class="escena clara clip" data-start="62" data-duration="14" data-track-index="1">
+        <div id="s7-t" style="position:absolute; left:110px; top:70px;">
+          <h2 class="h2">Panel de la empresa</h2>
+          <p class="p" style="margin-top:10px; color:var(--gris-2); font-size:32px;">Cobrado, comisiones por vendedora y bitácora de pey.</p>
+        </div>
+        <div id="s7-nav" style="position:absolute; left:110px; top:250px; width:1100px; height:760px; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 30px 80px rgba(43,26,51,.18);">
+          <div style="height:44px; background:#e8dfe9; display:flex; align-items:center; gap:10px; padding:0 18px;">
+            <span style="width:14px; height:14px; border-radius:50%; background:#cdbfcf;"></span><span style="width:14px; height:14px; border-radius:50%; background:#cdbfcf;"></span><span style="width:14px; height:14px; border-radius:50%; background:#cdbfcf;"></span>
+          </div>
+          <div style="position:relative; height:716px; overflow:hidden; background:var(--claro);"><img id="s7-img" src="assets/img/empresa-rec.png" alt="Panel de la empresa" style="position:absolute; left:0; top:0; width:1100px;" /></div>
+        </div>
+        <div style="position:absolute; left:1270px; top:250px; width:540px; display:flex; flex-direction:column; gap:24px;">
+          <div id="s7-n1" class="nota">La comisión se congela al crear el pedido y se registra al confirmarse el pago.</div>
+          <div id="s7-n2" class="nota">Un pago repetido queda como alerta para devolverlo.</div>
+          <div id="s7-n3" class="nota" data-hold>pey no divide pagos: la empresa registra aquí cuándo pagó cada comisión.</div>
+        </div>
+      </section>
+
+      <!-- ============ 8 · Cierre (76-90) ============ -->
+      <section id="s8" class="escena oscura clip" data-start="76" data-duration="14" data-track-index="1">
+        <div style="position:absolute; left:0; right:0; top:200px; display:flex; flex-direction:column; align-items:center; text-align:center;">
+          <div id="s8-logo" style="display:flex; align-items:center; gap:28px;">
+            <svg viewBox="0 0 32 32" width="120" height="120" aria-hidden="true"><path d="M7 10h18l-1.6 17.2a2 2 0 0 1-2 1.8H10.6a2 2 0 0 1-2-1.8z" fill="#f6b8d1"/><path d="M11.5 13V9a4.5 4.5 0 0 1 9 0v4" fill="none" stroke="#f6b8d1" stroke-width="2.2" stroke-linecap="round"/><path d="M12 19.5l2.6 2.6 5.4-5.6" fill="none" stroke="#2b1a33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span style="font-size:110px; font-weight:800; letter-spacing:-0.02em;">Catálogo Directo</span>
+          </div>
+          <p id="s8-tag" style="margin-top:26px; font-size:50px; font-weight:700;">Venta por catálogo <span class="acento">sin efectivo.</span></p>
+          <div id="s8-chips" style="margin-top:56px; display:flex; gap:18px; flex-wrap:wrap; justify-content:center; max-width:1500px;">
+            <span class="chip osc">POST /codi/pn</span><span class="chip osc">POST /codi/qr</span><span class="chip osc">Webhook firmado</span><span class="chip osc">GET /transaction/{id}</span><span class="chip osc">AWS Lambda + DynamoDB</span>
+          </div>
+          <p id="s8-url" style="margin-top:56px; font-size:30px; color:#d9cbe0;">En la nube: <span style="font-family:var(--mono),monospace; color:var(--color-accent);">0ne4rsfbe1.execute-api.us-east-2.amazonaws.com</span></p>
+          <div id="s8-chica" class="chica" data-hold style="margin-top:44px; max-width:1500px;">
+            <p>Proyecto para el Hackatón pey + CoDi® 2026. Catálogo Directo no es un producto oficial de pey ni de Banxico; usa la API pública de pey.</p>
+            <p>Video grabado con el simulador local y datos ficticios. En la nube, Catálogo Directo solo cobra con la API real de pey.</p>
+            <p>Música: Sascha Ende, ende.app (CC BY 4.0). Efectos: Kenney (CC0).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Audio ============ -->
+      <audio id="musica" data-start="0" data-duration="90" data-track-index="10" data-volume="0.30" data-fade-in="0.4" data-fade-out="2.5" src="assets/music/happy-beats-business-moves-vol-9-by-ende-dot-app.mp3"></audio>
+      <audio id="sfx-reveal" data-start="8.92" data-duration="0.19" data-track-index="2" data-volume="0.6" src="assets/sfx/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-card" data-start="9.6" data-duration="0.11" data-track-index="3" data-volume="0.45" src="assets/sfx/drop_001.ogg"></audio>
+      <audio id="sfx-tel1" data-start="15.6" data-duration="0.19" data-track-index="2" data-volume="0.45" src="assets/sfx/drop_002.ogg"></audio>
+      <audio id="sfx-tel2" data-start="25.0" data-duration="0.11" data-track-index="2" data-volume="0.45" src="assets/sfx/drop_001.ogg"></audio>
+      <audio id="sfx-tel3" data-start="27.6" data-duration="0.19" data-track-index="2" data-volume="0.4" src="assets/sfx/drop_002.ogg"></audio>
+      <audio id="sfx-pago" data-start="40.53" data-duration="2" data-track-index="2" data-volume="0.55" src="assets/sfx/impactBell_heavy_000.ogg"></audio>
+      <audio id="sfx-qr" data-start="55.4" data-duration="0.11" data-track-index="2" data-volume="0.45" src="assets/sfx/drop_001.ogg"></audio>
+      <audio id="sfx-panel" data-start="62.45" data-duration="0.8" data-track-index="2" data-volume="0.5" src="assets/sfx/card-slide-1.ogg"></audio>
+      <audio id="sfx-logo" data-start="76.32" data-duration="1" data-track-index="2" data-volume="0.6" src="assets/sfx/bong_001.ogg"></audio>
+      <audio id="sfx-logo2" data-start="76.34" data-duration="1" data-track-index="3" data-volume="0.4" src="assets/sfx/impactSoft_medium_004.ogg"></audio>
+    </div>
+
+    <script>
+      // Separa en palabras los titulos marcados con .palabras (deterministico, antes de armar la linea de tiempo).
+      document.querySelectorAll('.palabras').forEach(function (h) {
+        var nodos = Array.prototype.slice.call(h.childNodes);
+        h.textContent = '';
+        nodos.forEach(function (n) {
+          if (n.nodeType === 3) {
+            n.textContent.split(/(\s+)/).forEach(function (w) {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { h.appendChild(document.createTextNode(' ')); return; }
+              var s = document.createElement('span'); s.textContent = w; h.appendChild(s);
+            });
+          } else { h.appendChild(n); }
+        });
+      });
+
+      var tl = gsap.timeline({ paused: true });
+      var entra = function (sel, t, extra) {
+        tl.fromTo(sel, Object.assign({ opacity: 0, filter: 'blur(8px)' }, (extra || {}).desde || {}),
+          Object.assign({ opacity: 1, filter: 'blur(0px)', duration: 0.5, ease: 'expo.out' }, (extra || {}).hasta || {}), t);
+      };
+      var sale = function (sel, t) { tl.to(sel, { opacity: 0, filter: 'blur(8px)', duration: 0.25, ease: 'power3.in' }, t); };
+      var cuenta = function (sel, desde, hasta, t, dur, fmt) {
+        var o = { v: desde };
+        var nodo = document.querySelector(sel);
+        tl.fromTo(o, { v: desde }, { v: hasta, duration: dur, ease: 'power2.out', onUpdate: function () { nodo.textContent = fmt(o.v); } }, t);
+      };
+      var pesos = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+
+      // 1 · El problema
+      entra('#s1-eti', 0.3);
+      tl.fromTo('#s1-h span', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.075, ease: 'power2.out' }, 0.6);
+      entra('#s1-p', 2.6, { hasta: { duration: 0.25 } });
+      sale('#s1-bloque', 6.7);
+
+      // 2 · Catalogo Directo (titular en el beat 8.96)
+      entra('#s2-logo', 7.15, { desde: { x: -20 }, hasta: { x: 0 } });
+      tl.fromTo('#s2-h span', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.07, ease: 'power2.out' }, 8.88); // beat-locked: 8.96s
+      entra('#s2-card', 9.5, { desde: { x: 80, filter: 'blur(12px)' }, hasta: { x: 0, duration: 0.6 } });
+      cuenta('#s2-m', 0, 1284.5, 9.9, 1.8, pesos);
+      entra('#s2-p', 10.2, { hasta: { duration: 0.25 } });
+      entra('#s2-noti', 10.6, { desde: { y: 14 }, hasta: { y: 0, duration: 0.4 } });
+      tl.fromTo('#s2-flood', { clipPath: 'circle(0% at 74% 50%)' }, { clipPath: 'circle(150% at 74% 50%)', duration: 0.5, ease: 'power2.inOut' }, 13.5);
+
+      // 3 · Arma el pedido
+      entra('#s3-txt', 14.2, { hasta: { duration: 0.6 } });
+      entra('#s3-tel', 15.5, { desde: { y: 70, filter: 'blur(14px)' }, hasta: { y: 0, duration: 0.6 } });
+      entra('#s3-ticket', 17.2, { desde: { x: 40 }, hasta: { x: 0 } });
+      tl.fromTo('#s3-b', { opacity: 0 }, { opacity: 1, duration: 0.35 }, 20.2);
+      tl.to('#s3-ticket', { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1, ease: 'power2.inOut' }, 21.6);
+      sale('#s3-txt', 23.65); sale('#s3-tel', 23.65); sale('#s3-ticket', 23.65);
+
+      // 4 · Manda el cobro
+      entra('#s4-h', 24.2);
+      entra('#s4-p', 24.5, { hasta: { duration: 0.25 } });
+      entra('#s4-tv', 25.0, { desde: { y: 60, filter: 'blur(12px)' }, hasta: { y: 0, duration: 0.6 } });
+      entra('#s4-rv', 25.2, { hasta: { duration: 0.3 } });
+      entra('#s4-code', 26.2, { desde: { y: 20 }, hasta: { y: 0 } });
+      tl.fromTo('#s4-code .ln', { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.52, ease: 'power2.out' }, 26.6);
+      entra('#s4-tc', 27.6, { desde: { y: 60, filter: 'blur(12px)' }, hasta: { y: 0, duration: 0.6 } });
+      entra('#s4-rc', 27.8, { hasta: { duration: 0.3 } });
+      entra('#s4-vence', 33.8, { hasta: { duration: 0.3 } });
+      sale('#s4-h', 37.65); sale('#s4-p', 37.65); sale('#s4-vence', 37.65); sale('#s4-code', 37.65); sale('#s4-tv', 37.65); sale('#s4-tc', 37.65); sale('#s4-rv', 37.65); sale('#s4-rc', 37.65);
+
+      // 5 · Paga la clienta (pago en el beat 40.53)
+      entra('#s5-h', 38.2);
+      entra('#s5-p', 38.5, { hasta: { duration: 0.25 } });
+      entra('#s5-tc', 38.3, { desde: { x: -60, filter: 'blur(12px)' }, hasta: { x: 0, duration: 0.6 } });
+      entra('#s5-rc', 38.5, { hasta: { duration: 0.3 } });
+      entra('#s5-tv', 38.6, { desde: { x: 60, filter: 'blur(12px)' }, hasta: { x: 0, duration: 0.6 } });
+      entra('#s5-rv', 38.8, { hasta: { duration: 0.3 } });
+      entra('#s5-saldo', 39.2, { desde: { y: 20 }, hasta: { y: 0 } });
+      tl.fromTo('#s5-cb', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 40.53); // beat-locked: 40.53s
+      tl.fromTo('#s5-vb', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 41.05);
+      cuenta('#s5-m', 0, 301.75, 41.05, 1.6, pesos);
+      entra('#s5-una', 43.4, { hasta: { duration: 0.3 } });
+      entra('#s5-cas', 46.4, { hasta: { duration: 0.25 } });
+      tl.to('#s5-saldo', { scale: 1.03, duration: 0.3, yoyo: true, repeat: 1, ease: 'power2.inOut' }, 49.2);
+      sale('#s5-h', 51.65); sale('#s5-p', 51.65); sale('#s5-saldo', 51.65); sale('#s5-una', 51.65); sale('#s5-cas', 51.65); sale('#s5-tc', 51.65); sale('#s5-tv', 51.65); sale('#s5-rc', 51.65); sale('#s5-rv', 51.65);
+
+      // 6 · Enlace y QR
+      entra('#s6-h', 52.2);
+      entra('#s6-p', 52.6, { hasta: { duration: 0.25 } });
+      entra('#s6-tv', 52.6, { desde: { y: 60, filter: 'blur(12px)' }, hasta: { y: 0, duration: 0.6 } });
+      entra('#s6-tc', 55.4, { desde: { y: 60, filter: 'blur(12px)' }, hasta: { y: 0, duration: 0.6 } });
+      tl.fromTo('#s6-aro', { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'expo.out' }, 57.0);
+      entra('#s6-chip', 57.4, { desde: { y: 10 }, hasta: { y: 0 } });
+      sale('#s6-h', 61.65); sale('#s6-p', 61.65); sale('#s6-chip', 61.65); sale('#s6-tv', 61.65); sale('#s6-tc', 61.65);
+
+      // 7 · Panel de la empresa
+      entra('#s7-t', 62.2);
+      entra('#s7-nav', 62.45, { desde: { y: 60, filter: 'blur(14px)' }, hasta: { y: 0, duration: 0.7 } });
+      entra('#s7-n1', 64.6, { desde: { x: 30 }, hasta: { x: 0 } });
+      tl.fromTo('#s7-img', { y: 0 }, { y: -455, duration: 3.2, ease: 'power2.inOut' }, 67.4);
+      entra('#s7-n2', 68.6, { desde: { x: 30 }, hasta: { x: 0 } });
+      entra('#s7-n3', 71.6, { desde: { x: 30 }, hasta: { x: 0 } });
+      sale('#s7-t', 75.65); sale('#s7-nav', 75.65); sale('#s7-n1', 75.65); sale('#s7-n2', 75.65); sale('#s7-n3', 75.65);
+
+      // 8 · Cierre (logo en el beat 76.32)
+      entra('#s8-logo', 76.24, { desde: { scale: 0.94 }, hasta: { scale: 1, duration: 0.6 } }); // beat-locked: 76.32s
+      entra('#s8-tag', 77.3, { hasta: { duration: 0.3 } });
+      tl.fromTo('#s8-chips .chip', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: 'expo.out' }, 78.6);
+      entra('#s8-url', 80.4, { hasta: { duration: 0.3 } });
+      entra('#s8-chica', 82.0, { hasta: { duration: 0.3 } });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo en vivo · Catálogo Directo</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/catalogo.css">
+<style>
+  body { background: #ece4ea; }
+  .escena { display: grid; grid-template-columns: 340px 340px minmax(0, 1fr); gap: 1.2rem; padding: 1rem; align-items: start; }
+  @media (max-width: 1100px) { .escena { grid-template-columns: 340px 340px; } .col-api { grid-column: 1 / -1; } }
+  @media (max-width: 760px) { .escena { grid-template-columns: minmax(0, 1fr); } }
+  .telefono { width: 340px; max-width: 100%; margin: 0 auto; background: #1d1022; border-radius: 42px; padding: 14px; box-shadow: var(--sombra); }
+  .telefono iframe { display: block; width: 100%; height: 680px; border: 0; border-radius: 30px; background: #fff; }
+  .vacio { height: 680px; border-radius: 30px; background: #f7f3f5; display: grid; place-items: center; text-align: center; padding: 2rem; color: var(--tinta-3); }
+  .et { text-align: center; font-size: .9rem; color: var(--tinta-2); margin: .55em 0 0; font-weight: 650; }
+  .marco { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); overflow: hidden; }
+  .marco h2 { font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-3); margin: 0; padding: .7em 1em; border-bottom: 1px solid #efe8ec; display: flex; gap: .5em; align-items: center; }
+  .col-api .feed { padding: .8em; max-height: 660px; overflow-y: auto; }
+  .intro { padding: 1rem 1rem 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; }
+  @media (max-width: 760px) { .intro { grid-template-columns: minmax(0, 1fr); } }
+  .intro h1 { font-size: 1.45rem; margin: 0; }
+  .flujo { display: flex; gap: .5em; flex-wrap: wrap; margin-top: .5em; font-size: .9rem; }
+  .flujo span { background: #fff; border-radius: 999px; padding: .3em .8em; border: 1px solid var(--linea); }
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="/"><span id="logo"></span> Catálogo Directo</a>
+  <div class="der"><a href="/empresa">Panel de la empresa</a></div>
+</header>
+<section class="intro">
+  <div>
+    <h1>Demo en vivo: la clienta paga, la empresa cobra y la vendedora ve su comisión</h1>
+    <div class="flujo"><span>1 · La vendedora arma el pedido</span><span>2 · pey manda el cobro CoDi® (POST /codi/pn)</span>
+      <span>3 · El banco confirma (webhook firmado)</span><span>4 · Dinero a la empresa + comisión al instante</span></div>
+  </div>
+  <div><label for="vend" style="margin:0">Vendedora</label><select id="vend" style="width:auto;min-height:44px"></select></div>
+</section>
+<div id="aviso" style="padding: 0 1rem"></div>
+<main class="escena">
+  <section><div class="telefono"><iframe id="f-vend" title="Celular de la vendedora"></iframe></div><p class="et">Celular de la vendedora</p></section>
+  <section><div class="telefono" id="cel-clienta"><div class="vacio" id="vacio">Cuando la vendedora arme un pedido, aquí se abre lo que ve su clienta.</div></div><p class="et">Celular de la clienta</p></section>
+  <section class="col-api"><div class="marco"><h2>Llamadas a la API de pey <span class="chip chip-verde" id="vivo"><span class="punto vivo"></span>en vivo</span></h2><ul class="feed" id="feed"></ul></div></section>
+</main>
+<script src="/comun.js"></script>
+<script>
+'use strict';
+(async function () {
+  $('#logo').append(iconoBolsa(22));
+  let cfg;
+  try { cfg = await api('/api/config'); } catch (e) { cfg = { vendedorasDemo: [], peyConfigurado: false }; }
+  const sel = $('#vend');
+  for (const v of cfg.vendedorasDemo || []) sel.append(el('option', { value: v.url, text: v.nombre }));
+  const cargar = () => { if (sel.value) $('#f-vend').src = sel.value; };
+  sel.addEventListener('change', cargar);
+  cargar();
+  const aviso = $('#aviso');
+  if (!cfg.peyConfigurado) aviso.append(el('div', { class: 'aviso aviso-rojo', text: 'La empresa todavía no tiene su API key de pey: no puede cobrar.' }));
+  else if (cfg.simulador) aviso.append(el('div', { class: 'aviso aviso-ambar', text: 'Simulador local: los cobros no son reales (solo en la computadora de desarrollo).' }));
+  else aviso.append(el('div', { class: 'aviso aviso-verde', text: 'Cobros reales con CoDi® vía la API de pey. Para probar, agrega el producto “Prueba del jurado” ($1) y pon tu celular como el de la clienta.' }));
+  window.addEventListener('message', (ev) => {
+    if (ev.origin !== location.origin || !ev.data || ev.data.origen !== 'catalogo' || ev.data.tipo !== 'enlace') return;
+    const url = new URL(ev.data.url, location.origin);
+    if (url.origin !== location.origin || !url.pathname.startsWith('/p/')) return;
+    const caja = $('#cel-clienta');
+    vaciar(caja).append(el('iframe', { title: 'Celular de la clienta', src: url.pathname + url.search }));
+  });
+  let firma = '', primera = true; const vistos = new Set();
+  async function feed() {
+    try {
+      const r = await api('/api/demo/feed');
+      const f = JSON.stringify(r.feed);
+      if (f !== firma) {
+        firma = f;
+        const ul = vaciar($('#feed'));
+        if (!r.feed.length) ul.append(el('li', { class: 'muted', text: 'Aquí aparecen las llamadas a pey en cuanto una vendedora cobra.' }));
+        for (const e of r.feed) {
+          const k = e.ts + e.texto, nuevo = !primera && !vistos.has(k); vistos.add(k);
+          ul.append(el('li', { class: nuevo ? 'nuevo' : '' }, el('div', { class: 'cuando', text: hora(e.ts) }),
+            el('div', null, e.api ? el('span', { class: 'metodo-api' + (e.api.metodo === 'WEBHOOK' ? ' wh' : ''), text: e.api.metodo + ' ' + e.api.ruta }) : null, e.texto),
+            e.api ? el('details', null, el('summary', { text: 'Ver la llamada' }), el('pre', { text: JSON.stringify(e.api, null, 2) })) : null));
+        }
+        primera = false;
+      }
+    } catch (e) { $('#vivo').className = 'chip chip-ambar'; }
+    setTimeout(feed, 2000);
+  }
+  feed();
+})();
+</script>
+</body>
+</html>

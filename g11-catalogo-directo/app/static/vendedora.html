@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis ventas · Catálogo Directo</title>
+<meta name="theme-color" content="#2b1a33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/catalogo.css">
+<style>
+  .cabeza { background: var(--tinta); color: #fff; padding: 1rem 1rem 1.2rem; }
+  .cabeza .emp { font-size: .85rem; opacity: .85; display: flex; align-items: center; gap: .4em; }
+  .cabeza .emp svg { color: var(--ambar); }
+  .cabeza h1 { font-size: 1.45rem; margin: .2em 0 0; }
+  .saldo { background: linear-gradient(135deg, #7a2e8e, #b03a72); color: #fff; border-radius: 18px; padding: 1em 1.1em; margin-top: 1rem; box-shadow: var(--sombra); }
+  .saldo .grande { font-size: 2.3rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .saldo .linea { display: flex; justify-content: space-between; gap: 1em; font-size: .92rem; opacity: .95; margin-top: .3em; flex-wrap: wrap; }
+  .seccion { margin-top: 1.2rem; }
+  .seccion > h2 { font-size: 1.05rem; color: var(--tinta-2); display: flex; align-items: center; gap: .5em; }
+  .prod { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6em; align-items: center; background: #fff; border-radius: 12px;
+    padding: .6em .75em; border: 2px solid var(--linea); }
+  .prod.elegido { border-color: var(--azul); }
+  .prod b { display: block; font-size: .95rem; }
+  .prod small { color: var(--tinta-3); }
+  .lista-prod { display: grid; gap: .5em; }
+  .cat { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-3); margin: .6em 0 .1em; }
+  .cant { display: flex; align-items: center; gap: .35em; }
+  .cant button { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--linea); background: #fff; font: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; color: var(--tinta); }
+  .cant output { min-width: 1.6em; text-align: center; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .total { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--linea); padding: .6em 1rem calc(.6em + env(safe-area-inset-bottom)); margin: 1rem -1rem 0;
+    box-shadow: 0 -6px 18px rgba(43,26,51,.08); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3em .8em; align-items: center; }
+  .total .suma { font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .total .gana { font-size: .85rem; color: var(--verde); font-weight: 650; }
+  .total .btn { min-height: 52px; }
+  .volver { background: none; border: 0; font: inherit; color: var(--azul); font-weight: 650; padding: .8em 0 0; cursor: pointer; }
+  .opciones { display: grid; gap: .5em; }
+  .opcion { display: flex; gap: .6em; align-items: flex-start; background: #fff; border: 2px solid var(--linea); border-radius: 12px; padding: .7em .8em; cursor: pointer; font-weight: 500; }
+  .opcion input { width: 20px; height: 20px; margin-top: .15em; accent-color: var(--azul); }
+  .opcion:has(input:checked) { border-color: var(--azul); }
+  .pedido { background: #fff; border-radius: 14px; box-shadow: var(--sombra); padding: .8em .9em; display: grid; gap: .35em; }
+  .pedido.pagado { border-left: 6px solid var(--verde); }
+  .pedido.por_cobrar { border-left: 6px solid #e2b93b; }
+  .pedido.cancelado { border-left: 6px solid #c9c2cc; opacity: .85; }
+  .pedido .arriba { display: flex; justify-content: space-between; gap: .6em; align-items: baseline; }
+  .pedido .arriba b { font-size: 1.02rem; }
+  .pedido .det { font-size: .88rem; color: var(--tinta-2); }
+  .pedidos { display: grid; gap: .7em; }
+  .exito { background: var(--verde-claro); border: 1px solid #a8d8bd; color: #0b4a2d; border-radius: 14px; padding: .9em 1em; }
+  .mov { display: flex; justify-content: space-between; gap: 1em; font-size: .9rem; padding: .45em 0; border-bottom: 1px solid #eee6ea; }
+</style>
+</head>
+<body>
+<header class="cabeza">
+  <div class="emp"><span id="logo"></span><span id="empresa">Catálogo Directo</span></div>
+  <h1 id="hola">Mis ventas</h1>
+</header>
+<main class="angosto" id="app"><p class="muted">Cargando…</p></main>
+<script src="/comun.js"></script>
+<script src="/vendedora.js"></script>
+</body>
+</html>

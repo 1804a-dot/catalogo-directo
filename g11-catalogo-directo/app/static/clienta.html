@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagar mi pedido · Catálogo Directo</title>
+<meta name="theme-color" content="#2b1a33">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/catalogo.css">
+<style>
+  .cabeza { background: var(--tinta); color: #fff; padding: 1rem 1rem 1.2rem; }
+  .cabeza .emp { font-size: .9rem; display: flex; align-items: center; gap: .45em; font-weight: 700; }
+  .cabeza .emp svg { color: var(--ambar); }
+  .cabeza h1 { font-size: 1.35rem; margin: .3em 0 0; }
+  .ticket { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: 1em 1.1em; margin-top: 1rem; }
+  .ticket table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .ticket td { padding: .35em 0; vertical-align: top; }
+  .ticket td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 1em; }
+  .ticket .tot td { border-top: 2px solid var(--tinta); padding-top: .55em; font-weight: 800; font-size: 1.15rem; }
+  .seccion { margin-top: 1.1rem; }
+  .grande { font-size: 2.4rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin: .1em 0; }
+  .centro { text-align: center; }
+  .qr-caja { background: #fff; border-radius: 16px; padding: 12px; width: min(280px, 80vw); margin: .8em auto; box-shadow: var(--sombra); }
+  .qr-caja img, .qr-caja svg { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .ok { width: 84px; height: 84px; border-radius: 50%; background: var(--verde); display: grid; place-items: center; margin: .5em auto; }
+  .recibo dl { display: grid; grid-template-columns: auto 1fr; gap: .35em 1em; margin: 0; font-size: .95rem; }
+  .recibo dt { color: var(--tinta-3); }
+  .recibo dd { margin: 0; text-align: right; font-weight: 650; word-break: break-all; }
+  .pie { text-align: center; font-size: .8rem; color: var(--tinta-3); margin-top: 1.6rem; }
+</style>
+</head>
+<body>
+<header class="cabeza">
+  <div class="emp"><span id="logo"></span><span id="empresa">Catálogo Directo</span></div>
+  <h1 id="titulo">Tu pedido</h1>
+</header>
+<main class="angosto" id="app"><p class="muted">Cargando…</p></main>
+<p class="pie">El pago va directo a la cuenta de la empresa, con CoDi® a través de la API de pey.</p>
+<script src="/vendor/qrcode-generator-1.4.4.js"></script>
+<script src="/comun.js"></script>
+<script src="/clienta.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Directo · venta por catálogo sin efectivo</title>
+<meta name="description" content="La vendedora de catálogo cobra con CoDi: el dinero llega a la empresa y su comisión se acredita en el mismo instante.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/catalogo.css">
+<style>
+  .hero { background: var(--tinta); color: #fff; }
+  .hero .contenedor { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; align-items: center; padding-top: 2.4rem; padding-bottom: 2.6rem; }
+  @media (max-width: 860px) { .hero .contenedor { grid-template-columns: minmax(0, 1fr); } }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.03em; }
+  .hero h1 em { font-style: normal; color: var(--ambar); }
+  .hero p.lead { font-size: 1.12rem; color: #e5d8ea; max-width: 36em; }
+  .hero .btn-claro { background: transparent; color: #fff; border-color: #6d5576; }
+  .hero .btn-claro:hover { border-color: #fff; color: #fff; }
+  .maqueta { background: #fff; color: var(--tinta); border-radius: 22px; padding: 1.1rem 1.2rem; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+  .maqueta .saldo { background: linear-gradient(135deg, #7a2e8e, #b03a72); color: #fff; border-radius: 14px; padding: .8em 1em; }
+  .maqueta .saldo b { display: block; font-size: 2rem; letter-spacing: -.02em; }
+  .maqueta .noti { margin-top: .8em; border: 1px solid #a8d8bd; background: var(--verde-claro); color: #0b4a2d; border-radius: 12px; padding: .6em .8em; font-size: .92rem; }
+  .bloque { padding: 2.4rem 0 .4rem; }
+  .bloque h2 { font-size: 1.6rem; letter-spacing: -.02em; }
+  .pasos4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  @media (max-width: 900px) { .pasos4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .pasos4 { grid-template-columns: minmax(0, 1fr); } }
+  .paso { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: 1em 1.1em; }
+  .paso .n { display: inline-grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: var(--ambar); font-weight: 800; margin-bottom: .5em; color: #3a0f25; }
+  .paso h3 { font-size: 1.05rem; }
+  .paso p { font-size: .95rem; color: var(--tinta-2); margin: 0; }
+  .api { background: #1c1020; color: #ecdff0; border-radius: var(--radio); padding: 1.1em 1.2em; font-family: var(--mono); font-size: .88rem; overflow-x: auto; }
+  .api b { color: #f6b8d1; }
+  .api .c { color: #a593ab; }
+  .enlaces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  @media (max-width: 760px) { .enlaces { grid-template-columns: minmax(0, 1fr); } }
+  .enlace { display: block; background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: 1em 1.1em; text-decoration: none; color: var(--tinta); border: 2px solid transparent; }
+  .enlace:hover { border-color: var(--tinta); color: var(--tinta); }
+  .enlace b { display: block; font-size: 1.05rem; margin-bottom: .2em; }
+  .enlace span { font-size: .92rem; color: var(--tinta-2); }
+  footer.pie { padding: 2rem 1rem; text-align: center; font-size: .85rem; color: var(--tinta-3); }
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="/"><span id="logo"></span> Catálogo Directo</a>
+  <div class="der"><span id="estado-pey"></span><a href="/demo">Demo</a><a href="/empresa">Empresa</a></div>
+</header>
+<section class="hero">
+  <div class="contenedor">
+    <div>
+      <h1>Venta por catálogo <em>sin efectivo</em>.</h1>
+      <p class="lead">La vendedora le manda el cobro CoDi® a su clienta. El dinero llega directo a la cuenta de la empresa y la comisión de la vendedora se acredita en el mismo instante en que el banco confirma. Sin juntar billetes, sin ir a depositar, sin cuentas a mano.</p>
+      <div class="fila-btns" style="margin-top:1.4em">
+        <a class="btn btn-ambar" href="/demo">Ver la demo en vivo</a>
+        <a class="btn btn-claro" href="/empresa">Panel de la empresa</a>
+      </div>
+    </div>
+    <div class="maqueta" aria-hidden="true">
+      <div class="saldo">Comisión por cobrar<b>$1,284.50</b><span style="font-size:.9rem;opacity:.9">Hoy cobraste $3,412 · ganaste $853</span></div>
+      <div class="noti">¡María pagó $459! Ganaste $114.75 · clave de rastreo confirmada por el banco.</div>
+    </div>
+  </div>
+</section>
+<main class="contenedor">
+  <section class="bloque">
+    <h2>El problema</h2>
+    <p style="max-width:52em">En la venta por catálogo, la vendedora cobra en efectivo, junta el dinero de muchas clientas, va a depositarlo y espera a que la empresa le calcule su comisión. Es riesgoso, lento y lleno de errores. Con CoDi® la clienta paga desde la app de su banco y cada peso queda registrado con su clave de rastreo de Banxico.</p>
+  </section>
+  <section class="bloque">
+    <h2>Cómo funciona</h2>
+    <div class="pasos4">
+      <div class="paso"><div class="n">1</div><h3>Arma el pedido</h3><p>La vendedora elige productos de la campaña en su celular y ve cuánto va a ganar.</p></div>
+      <div class="paso"><div class="n">2</div><h3>Manda el cobro</h3><p>Solicitud CoDi® al celular de la clienta o un enlace por WhatsApp para pagar con push o QR.</p></div>
+      <div class="paso"><div class="n">3</div><h3>Paga la clienta</h3><p>Autoriza en su banco. El dinero llega a la cuenta de la empresa (la de la API key de pey).</p></div>
+      <div class="paso"><div class="n">4</div><h3>Comisión al instante</h3><p>Con el webhook firmado de pey, el pedido se marca pagado una sola vez y la comisión aparece en la app de la vendedora.</p></div>
+    </div>
+    <p class="muted" style="margin-top:1em">El pedido entra a la campaña ya pagado: no se entrega primero y se cobra después.</p>
+  </section>
+  <section class="bloque">
+    <h2>Lo que hace con la API de pey</h2>
+    <div class="api" role="region" aria-label="Llamadas a la API de pey">
+      <div><b>POST /codi/pn</b> <span class="c">· solicitud de cobro al celular de la clienta, metadata con pedido y vendedora</span></div>
+      <div><b>POST /codi/qr</b> <span class="c">· QR CoDi por el monto exacto en la página del pedido (generateImage)</span></div>
+      <div><b>POST /webhooks/pey</b> <span class="c">· codi.pn / codi.qr.payment_received con firma Standard Webhooks y webhook-id deduplicado</span></div>
+      <div><b>GET /transaction/{id}</b> · <b>GET /transaction/codi/qr/{id}</b> <span class="c">· consulta de respaldo</span></div>
+    </div>
+    <p class="muted" style="margin-top:.8em">pey no divide un pago entre dos cuentas ni hace pagos salientes: el cobro llega completo a la empresa, la comisión se calcula y se registra al confirmarse el pago (porcentaje congelado al crear el pedido) y la empresa registra en el panel cuándo se la pagó.</p>
+  </section>
+  <section class="bloque">
+    <h2>Pruébalo</h2>
+    <div class="enlaces">
+      <a class="enlace" href="/demo"><b>Demo en vivo</b><span>El celular de la vendedora, el de la clienta y las llamadas a pey.</span></a>
+      <a class="enlace" href="/empresa"><b>Panel de la empresa</b><span>Cobrado, comisiones por vendedora y pagos de comisión.</span></a>
+      <a class="enlace" href="/demo"><b>App de la vendedora</b><span>Desde la demo: Ana, Lupita o Rocío (datos ficticios).</span></a>
+    </div>
+  </section>
+</main>
+<footer class="pie">Proyecto para el Hackatón pey + CoDi® 2026. Catálogo Directo no es un producto oficial de pey ni de Banxico; usa la API pública de pey.<br>Empresa, productos y vendedoras de ejemplo son ficticios.</footer>
+<script src="/comun.js"></script>
+<script>
+'use strict';
+(async function () {
+  $('#logo').append(iconoBolsa(22));
+  try {
+    const c = await api('/api/config');
+    $('#estado-pey').append(c.peyConfigurado
+      ? el('span', { class: 'chip chip-verde' }, el('span', { class: 'punto' }), c.simulador ? 'Simulador local' : 'Cobrando con pey')
+      : el('span', { class: 'chip chip-ambar', text: 'Falta la API key de pey' }));
+  } catch (e) { /* la portada funciona sin config */ }
+})();
+</script>
+</body>
+</html>
